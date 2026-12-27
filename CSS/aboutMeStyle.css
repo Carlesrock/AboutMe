@@ -542,10 +542,6 @@ footer a {
         font-size: clamp(2.55rem, 18vw, 4rem);
     }
 
-    .nav-end {
-        display: none;
-    }
-
     .status-card {
         position: static;
         width: 100%;
