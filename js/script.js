@@ -1,6 +1,8 @@
 const menuButton = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#main-menu");
 const revealItems = document.querySelectorAll(".reveal");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const pageLoader = document.querySelector(".page-loader");
 
 if (pageLoader) {
@@ -55,6 +57,76 @@ if ("IntersectionObserver" in window) {
     revealItems.forEach((item) => revealObserver.observe(item));
 } else {
     revealItems.forEach((item) => item.classList.add("is-visible"));
+}
+
+const scrollProgress = document.createElement("div");
+scrollProgress.className = "scroll-progress";
+scrollProgress.setAttribute("aria-hidden", "true");
+document.body.prepend(scrollProgress);
+
+let scrollFrame = 0;
+const updateScrollProgress = () => {
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+    scrollProgress.style.setProperty("--scroll-progress", Math.min(1, Math.max(0, progress)));
+};
+
+window.addEventListener("scroll", () => {
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+        updateScrollProgress();
+        scrollFrame = 0;
+    });
+}, { passive: true });
+
+window.addEventListener("resize", updateScrollProgress);
+updateScrollProgress();
+
+if (finePointer && !reduceMotion) {
+    document.body.classList.add("has-ambient-glow");
+
+    let pointerFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    window.addEventListener("pointermove", (event) => {
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+
+        if (pointerFrame) return;
+        pointerFrame = requestAnimationFrame(() => {
+            document.documentElement.style.setProperty("--pointer-x", `${pointerX}px`);
+            document.documentElement.style.setProperty("--pointer-y", `${pointerY}px`);
+            pointerFrame = 0;
+        });
+    }, { passive: true });
+
+    const tiltCards = document.querySelectorAll(".focus-card, .credential-card, .timeline-item, .hobby-card, .project-preview");
+
+    tiltCards.forEach((card) => {
+        card.classList.add("tilt-card");
+
+        card.addEventListener("pointerenter", () => card.classList.add("tilt-active"));
+        card.addEventListener("pointermove", (event) => {
+            const bounds = card.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width;
+            const y = (event.clientY - bounds.top) / bounds.height;
+            const tiltX = (0.5 - y) * 5;
+            const tiltY = (x - 0.5) * 5;
+
+            card.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+            card.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+            card.style.setProperty("--card-x", `${(x * 100).toFixed(1)}%`);
+            card.style.setProperty("--card-y", `${(y * 100).toFixed(1)}%`);
+        });
+        card.addEventListener("pointerleave", () => {
+            card.classList.remove("tilt-active");
+            card.style.setProperty("--tilt-x", "0deg");
+            card.style.setProperty("--tilt-y", "0deg");
+            card.style.setProperty("--card-x", "50%");
+            card.style.setProperty("--card-y", "50%");
+        });
+    });
 }
 
 document.addEventListener("keydown", (event) => {

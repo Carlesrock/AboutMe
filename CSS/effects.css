@@ -1,0 +1,218 @@
+body::before {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    background: radial-gradient(
+        460px circle at var(--pointer-x, 50%) var(--pointer-y, 18%),
+        rgba(245, 179, 92, 0.14),
+        transparent 70%
+    );
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 450ms ease;
+}
+
+body.has-ambient-glow::before {
+    opacity: 1;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+.scroll-progress {
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #d66555, #f5b35c 55%, #ffe1a3);
+    box-shadow: 0 0 16px rgba(245, 179, 92, 0.58);
+    pointer-events: none;
+    transform: scaleX(var(--scroll-progress, 0));
+    transform-origin: left center;
+}
+
+.eyebrow::before {
+    width: 7px;
+    height: 7px;
+    margin-right: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    background: var(--accent-strong);
+    box-shadow: 0 0 12px rgba(245, 179, 92, 0.65);
+    content: "";
+    vertical-align: 1px;
+}
+
+.button.primary:hover,
+.button.primary:focus-visible {
+    box-shadow: 0 10px 28px rgba(245, 179, 92, 0.24);
+}
+
+.button.secondary:hover,
+.button.secondary:focus-visible {
+    border-color: rgba(245, 179, 92, 0.5);
+    background: rgba(245, 179, 92, 0.1);
+}
+
+.home-hero::before {
+    animation: orbital-drift 18s ease-in-out infinite alternate;
+}
+
+.home-hero::after {
+    animation: orbital-drift 21s ease-in-out -10s infinite alternate-reverse;
+}
+
+.project-preview::before {
+    animation: ring-breathe 7s ease-in-out infinite;
+}
+
+.home-scroll span:first-child,
+.projects-scroll span {
+    animation: scroll-nudge 1.8s ease-in-out infinite;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    .home-hero h1,
+    .hero h1,
+    .credentials-copy h1,
+    .projects-hero h1 {
+        color: transparent;
+        background: linear-gradient(105deg, #f7efe0 8%, #fffdf6 34%, #f5b35c 54%, #f7efe0 78%);
+        background-size: 220% 100%;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: title-shimmer 11s ease-in-out infinite alternate;
+    }
+}
+
+.home-focus.is-visible .focus-card,
+.story-grid.is-visible > *,
+.timeline.is-visible .timeline-item,
+.hobbies.is-visible .hobby-card,
+.certificate-section.is-visible .credential-card,
+.featured-project.is-visible .project-copy,
+.featured-project.is-visible .project-preview {
+    animation: soft-appear 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.home-focus.is-visible .focus-card:nth-child(2),
+.story-grid.is-visible > :nth-child(2),
+.timeline.is-visible .timeline-item:nth-child(2),
+.hobbies.is-visible .hobby-card:nth-child(2),
+.certificate-section.is-visible .credential-card:nth-child(2),
+.featured-project.is-visible .project-preview {
+    animation-delay: 110ms;
+}
+
+.home-focus.is-visible .focus-card:nth-child(3),
+.timeline.is-visible .timeline-item:nth-child(3),
+.hobbies.is-visible .hobby-card:nth-child(3),
+.certificate-section.is-visible .credential-card:nth-child(3) {
+    animation-delay: 210ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tilt-card {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        transform-style: preserve-3d;
+        transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .tilt-card::after {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+            280px circle at var(--card-x, 50%) var(--card-y, 50%),
+            rgba(245, 179, 92, 0.13),
+            transparent 68%
+        );
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms ease;
+    }
+
+    .tilt-card.tilt-active:hover,
+    .tilt-card.tilt-active:focus-within {
+        transform: perspective(950px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-5px);
+    }
+
+    .tilt-card.tilt-active:hover::after {
+        opacity: 1;
+    }
+}
+
+@keyframes orbital-drift {
+    from {
+        opacity: 0.45;
+        transform: translate3d(0, 0, 0) rotate(-8deg) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(-12px, 10px, 0) rotate(8deg) scale(1.04);
+    }
+}
+
+@keyframes ring-breathe {
+    0%,
+    100% {
+        opacity: 0.55;
+        transform: scale(0.94) rotate(-4deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.04) rotate(4deg);
+    }
+}
+
+@keyframes scroll-nudge {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(4px);
+    }
+}
+
+@keyframes title-shimmer {
+    from {
+        background-position: 0% 50%;
+    }
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes soft-appear {
+    from {
+        opacity: 0;
+        filter: blur(7px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        display: none;
+    }
+
+    .tilt-card,
+    .tilt-card:hover,
+    .tilt-card:focus-within {
+        transform: none !important;
+    }
+}
