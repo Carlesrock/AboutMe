@@ -4,19 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Me | Carles Mora</title>
-    <link rel="stylesheet" href="/css/aboutMeStyle.css">
-    <script src="/js/aboutMe.js" defer></script>
+    <link rel="stylesheet" href="../CSS/aboutMeStyle.css">
+    <link rel="stylesheet" href="../CSS/effects.css">
+    <script src="../js/script.js" defer></script>
 </head>
 <body>
+    <div class="page-loader" role="status" aria-live="polite">
+        <span class="page-loader-mark" aria-hidden="true">CMJ</span>
+        <span class="page-loader-spinner" aria-hidden="true"></span>
+        <span class="page-loader-label">Loading portfolio...</span>
+    </div>
     <div class="container">
         <header class="header">
             <nav aria-label="Main navigation">
                 <a href="index.html" id="meu" aria-label="Go to home">CMJ</a>
-                  
-                
-                    
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
                 <div class="nav-center" id="main-menu">
-                    <a href="aboutMe.html" class="active">About me</a>
+                    <a href="aboutMe.html" class="active" aria-current="page">About me</a>
                     <a href="skills.html">Skills</a>
                     <a href="#contact">Contact</a>
                 </div>
@@ -38,7 +46,7 @@
                     </div>
                 </div>
                 <div class="portrait-wrap" aria-label="Portrait of Carles">
-                    <img src="/img/aboutMe/Me.jpeg" alt="Carles Mora Javaloyes">
+                    <img src="../img/aboutMe/Me.jpeg" alt="Carles Mora Javaloyes">
                     
                 </div>
             </section>
@@ -70,7 +78,7 @@
                         </div>
                         <div>
                             <dt>Style</dt>
-                            <dd>Clean code and Mallorca</dd>
+                            <dd>Curious and practical</dd>
                         </div>
                     </dl>
                 </aside>
@@ -118,8 +126,8 @@
                     </article>
                     <article class="hobby-card">
                         <div class="hobby-icon">WEB</div>
-                        <h3>YHLQMDLG</h3>
-                        <p>I do whatever i want bro</p>
+                        <h3>Personal projects</h3>
+                        <p>I enjoy taking an idea and turning it into something I can learn from.</p>
                     </article>
                 </div>
             </section>
@@ -128,10 +136,9 @@
                 <div>
                     <p class="eyebrow">Contact</p>
                     <h2>Want to connect?</h2>
-                    <p>Find me online or send a message for projects, learning opportunities or collaboration.</p>
+                    <p>Find me online to talk about projects, learning opportunities or collaboration.</p>
                 </div>
                 <div class="contact-actions">
-                    <a class="button primary" href="https://www.roblox.com/es">Email me</a>
                     <a class="button secondary" href="https://github.com/Carlesrock" target="_blank" rel="noreferrer">GitHub</a>
                     <a class="button secondary" href="https://www.linkedin.com/in/carles-mora-javaloyes-83a794221/" target="_blank" rel="noreferrer">LinkedIn</a>
                 </div>

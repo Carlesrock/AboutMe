@@ -3,12 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Projects and experiments by Carles Mora Javaloyes.">
+    <title>Projects | Carles Mora</title>
+    <link rel="stylesheet" href="../CSS/aboutMeStyle.css">
+    <link rel="stylesheet" href="../CSS/projectsStyle.css">
+    <link rel="stylesheet" href="../CSS/effects.css">
+    <script src="../js/script.js" defer></script>
 </head>
 <body>
-    <p>Bro que haces, esto esta en blanco cierra la pestaña<a href=""></a></p>
+    <div class="page-loader" role="status" aria-live="polite">
+        <span class="page-loader-mark" aria-hidden="true">CMJ</span>
+        <span class="page-loader-spinner" aria-hidden="true"></span>
+        <span class="page-loader-label">Loading portfolio...</span>
+    </div>
+    <div class="container">
+        <header class="header">
+            <nav aria-label="Main navigation">
+                <a href="index.html" id="meu" aria-label="Go to home">CMJ</a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="nav-center" id="main-menu">
+                    <a href="aboutMe.html">About me</a>
+                    <a href="skills.html">Skills</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <a href="proyects.html" class="nav-end active" aria-current="page">Projects</a>
+            </nav>
+        </header>
 
+        <main>
+            <section class="projects-hero section-panel reveal" id="top" aria-labelledby="projects-title">
+                <div>
+                    <p class="eyebrow">Things I have made and learned</p>
+                    <h1 id="projects-title">Projects &amp; experiments.</h1>
+                    <p class="hero-text">
+                        A growing collection of practical work. Each project is a chance to learn something new,
+                        follow an idea through and share the result.
+                    </p>
+                </div>
+                <a class="projects-scroll" href="#featured" aria-label="Scroll to featured project">
+                    <span aria-hidden="true">↓</span> Explore the work
+                </a>
+            </section>
 
-    
+            <section class="featured-project section-panel reveal" id="featured" aria-labelledby="portfolio-title">
+                <div class="project-copy">
+                    <div class="project-meta">
+                        <span class="eyebrow">Featured project</span>
+                        <span class="project-index">01 / 01</span>
+                    </div>
+                    <h2 id="portfolio-title">A portfolio that grows with me.</h2>
+                    <p>
+                        This website is a space to introduce myself, share what I am learning and make my work easier to explore.
+                        I built it with HTML, CSS and JavaScript, with responsive layouts and small details to make browsing feel clear.
+                    </p>
+                    <ul class="project-tags" aria-label="Technologies used">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>Responsive design</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a class="button primary" href="aboutMe.html">Get to know me</a>
+                        <a class="button secondary" href="https://github.com/Carlesrock" target="_blank" rel="noreferrer">GitHub profile</a>
+                    </div>
+                </div>
+                <div class="project-preview" aria-hidden="true">
+                    <div class="preview-window">
+                        <div class="preview-bar" aria-hidden="true"><i></i><i></i><i></i><span>portfolio / home</span></div>
+                        <div class="preview-content">
+                            <span class="preview-kicker">PORTFOLIO / 2026</span>
+                            <strong>Carles Mora<br>Javaloyes</strong>
+                            <span class="preview-role">Computer Science &amp; AI</span>
+                            <span class="preview-line" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                    <span class="preview-caption">A work in progress, by design.</span>
+                </div>
+            </section>
+
+            <section class="project-next section-panel reveal" aria-labelledby="next-title">
+                <div class="next-mark" aria-hidden="true">+</div>
+                <div>
+                    <p class="eyebrow">Next up</p>
+                    <h2 id="next-title">More work is taking shape.</h2>
+                    <p>
+                        I am continuing to explore software development, artificial intelligence and cybersecurity.
+                        New projects will appear here as they are ready to share.
+                    </p>
+                </div>
+                <a class="button secondary" href="skills.html">Explore my learning</a>
+            </section>
+
+            <section class="contact section-panel reveal" id="contact" aria-labelledby="projects-contact-title">
+                <div>
+                    <p class="eyebrow">Say hello</p>
+                    <h2 id="projects-contact-title">Want to follow along?</h2>
+                    <p>Find me on GitHub and LinkedIn for updates and new work.</p>
+                </div>
+                <div class="contact-actions">
+                    <a class="button primary" href="https://github.com/Carlesrock" target="_blank" rel="noreferrer">GitHub</a>
+                    <a class="button secondary" href="https://www.linkedin.com/in/carles-mora-javaloyes-83a794221/" target="_blank" rel="noreferrer">LinkedIn</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Copyright 2026 - Carles Mora Javaloyes</p>
+            <a href="#top">Back to top</a>
+        </footer>
+    </div>
 </body>
 </html>

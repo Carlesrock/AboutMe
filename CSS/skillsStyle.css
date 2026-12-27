@@ -57,8 +57,16 @@
     gap: 16px;
 }
 
+.credential-grid.single-entry {
+    grid-template-columns: minmax(0, 680px);
+}
+
 .certificate-section:nth-of-type(3) .credential-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.certificate-section:nth-of-type(3) .credential-grid.single-entry {
+    grid-template-columns: minmax(0, 680px);
 }
 
 .credential-card {
@@ -77,6 +85,12 @@
     border-color: rgba(245, 179, 92, 0.48);
     background: rgba(255, 255, 255, 0.09);
     transform: translateY(-6px);
+}
+
+.credential-empty {
+    min-height: 210px;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.035);
 }
 
 .credential-meta {
@@ -130,7 +144,9 @@
 @media (max-width: 900px) {
     .credentials-hero,
     .credential-grid,
-    .certificate-section:nth-of-type(3) .credential-grid {
+    .credential-grid.single-entry,
+    .certificate-section:nth-of-type(3) .credential-grid,
+    .certificate-section:nth-of-type(3) .credential-grid.single-entry {
         grid-template-columns: 1fr;
     }
 
