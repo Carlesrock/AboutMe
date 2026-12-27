@@ -3,45 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carles Mora</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <script src="/js/script.js" defer></script>
+    <meta name="description" content="The portfolio of Carles Mora Javaloyes, a computer science and artificial intelligence student.">
+    <title>Carles Mora | Portfolio</title>
+    <link rel="stylesheet" href="../CSS/aboutMeStyle.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../js/script.js" defer></script>
 </head>
 <body>
-
     <div class="container">
-        <header class ="header">
-            <div class="collections">
-                <nav>
-                    <a href="index.html" id="meu">CMJ</a>
-                    <div class="nav-center">
-                        <div><a href="">About me</a></div>
-                        <div><a href="">Skills</a></div>
-                        <div> <a href="">Contact</a></div>
-                    </div>
-                    <a href="" class="nav-end">Projects</a>
-                </nav>
-            </div>
+        <header class="header">
+            <nav aria-label="Main navigation">
+                <a href="index.html" id="meu" aria-label="Go to home">CMJ</a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="nav-center" id="main-menu">
+                    <a href="aboutMe.html">About me</a>
+                    <a href="skills.html">Skills</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <a href="proyects.html" class="nav-end">Projects</a>
+            </nav>
         </header>
-        <main>
-            <section class="hero">
-                <div class="hero-grid">
-                    <div class="hero-copy">
-                        <h1>Carles Mora Javaloyes</h1>
-                        <h2>Computer Science and Artificial Intelligence Student</h2>
+
+        <main class="home-main">
+            <section class="home-hero section-panel" id="top" aria-labelledby="home-title">
+                <div class="hero-copy">
+                    <p class="eyebrow">A little about what I do</p>
+                    <h1 id="home-title">Carles Mora Javaloyes</h1>
+                    <p class="home-role">Computer Science and Artificial Intelligence student</p>
+                    <p class="hero-text">
+                        I enjoy understanding how things work and turning what I learn into useful, thoughtful projects.
+                        Right now, I am exploring software development, AI and cybersecurity.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button primary" href="aboutMe.html">Get to know me</a>
+                        <a class="button secondary" href="proyects.html">See my projects</a>
                     </div>
+                </div>
+                <a class="home-scroll" href="#focus" aria-label="Scroll to areas of interest">
+                    <span aria-hidden="true">↓</span>
+                    <span>Scroll to explore</span>
+                </a>
+            </section>
+
+            <section class="home-focus reveal" id="focus" aria-labelledby="focus-title">
+                <div class="section-heading">
+                    <p class="eyebrow">What I am learning</p>
+                    <h2 id="focus-title">Curiosity, with room to build.</h2>
+                </div>
+                <div class="focus-grid">
+                    <a class="focus-card" href="skills.html">
+                        <span class="focus-number">01 / Build</span>
+                        <h3>Software development</h3>
+                        <p>Learning the foundations and using them to make clear, useful digital experiences.</p>
+                        <span class="focus-link">Explore my learning <span aria-hidden="true">↗</span></span>
+                    </a>
+                    <a class="focus-card" href="aboutMe.html#story">
+                        <span class="focus-number">02 / Explore</span>
+                        <h3>Artificial intelligence</h3>
+                        <p>Finding out how intelligent systems work and where they can help solve real problems.</p>
+                        <span class="focus-link">More about me <span aria-hidden="true">↗</span></span>
+                    </a>
+                    <a class="focus-card" href="proyects.html">
+                        <span class="focus-number">03 / Understand</span>
+                        <h3>Cybersecurity</h3>
+                        <p>Looking at how systems behave, where they can fail and how to make them more resilient.</p>
+                        <span class="focus-link">See projects <span aria-hidden="true">↗</span></span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="home-contact section-panel reveal" id="contact" aria-labelledby="contact-title">
+                <div>
+                    <p class="eyebrow">Keep in touch</p>
+                    <h2 id="contact-title">Open to learning and building.</h2>
+                    <p>Follow along with my work or connect with me on these platforms.</p>
+                </div>
+                <div class="contact-actions">
+                    <a class="button primary" href="https://github.com/Carlesrock" target="_blank" rel="noreferrer">GitHub</a>
+                    <a class="button secondary" href="https://www.linkedin.com/in/carles-mora-javaloyes-83a794221/" target="_blank" rel="noreferrer">LinkedIn</a>
                 </div>
             </section>
         </main>
-        
-        <footer class ="footer">
-           
+
+        <footer>
+            <p>Copyright 2026 - Carles Mora Javaloyes</p>
+            <a href="#top">Back to top</a>
         </footer>
-
     </div>
-
-   
-
-    
 </body>
 </html>
