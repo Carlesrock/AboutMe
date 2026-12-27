@@ -32,6 +32,47 @@ body {
         #07090c;
 }
 
+.page-loader {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 20px;
+    color: var(--paper);
+    background: #07090c;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 350ms ease, visibility 350ms ease;
+}
+
+.page-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.page-loader-mark {
+    color: var(--accent-strong);
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 800;
+}
+
+.page-loader-spinner {
+    width: 38px;
+    aspect-ratio: 1;
+    border: 3px solid rgba(254, 249, 237, 0.2);
+    border-top-color: var(--accent-strong);
+    border-radius: 50%;
+    animation: loader-spin 800ms linear infinite;
+}
+
+.page-loader-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
 body.menu-open {
     overflow: hidden;
 }
@@ -455,6 +496,12 @@ footer a {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@keyframes loader-spin {
+    to {
+        transform: rotate(360deg);
     }
 }
 

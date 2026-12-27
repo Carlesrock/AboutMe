@@ -1,6 +1,21 @@
 const menuButton = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#main-menu");
 const revealItems = document.querySelectorAll(".reveal");
+const pageLoader = document.querySelector(".page-loader");
+
+if (pageLoader) {
+    const minLoadingDuration = 500;
+    const loadingStartedAt = performance.now();
+
+    window.addEventListener("load", () => {
+        const remainingDuration = Math.max(
+            0,
+            minLoadingDuration - (performance.now() - loadingStartedAt)
+        );
+
+        window.setTimeout(() => pageLoader.classList.add("is-hidden"), remainingDuration);
+    }, { once: true });
+}
 
 const closeMenu = () => {
     if (!menuButton || !menu) return;
